@@ -3,6 +3,8 @@ import os, re
 SUMBER = os.path.join(os.path.dirname(__file__), '..', '..', 'alih-aksara-kawi', 'dokumen', 'index.html')
 TUJUAN = os.path.join(os.path.dirname(__file__), '..', 'dokumen', 'index.html')
 s = open(SUMBER, encoding='utf-8').read()
+# Buang bagian khusus Kawi (pilihan ejaan dan koreksi ketikan) yang ditandai KAWI-EJAAN
+s = re.sub(r'[ \t]*<!-- KAWI-EJAAN -->.*?<!-- /KAWI-EJAAN -->\n|[ \t]*/\* KAWI-EJAAN \*/.*?/\* /KAWI-EJAAN \*/\n', '', s, flags=re.S)
 
 def rep(a, b, n=1):
     global s
