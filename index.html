@@ -134,7 +134,7 @@
      "name": "Bagaimana menulis e pepet, é, dan vokal di awal kata?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Ketik e untuk pepet dan é untuk e taling; tombol é ada di atas kotak, atau ketik è. Dalam bahasa Bugis banyak e dibaca é, misalnya Boné, jadi perhatikan ejaannya. Vokal di awal suku kata ditulis dengan huruf a ditambah tanda vokal, misalnya ia."
+      "text": "Ketik e untuk pepet dan é untuk e taling; tombol é ada di atas kotak, atau ketik .e atau è. Dalam bahasa Bugis banyak e dibaca é, misalnya Boné, jadi perhatikan ejaannya. Vokal di awal suku kata ditulis dengan huruf a ditambah tanda vokal, misalnya ia."
      }
     },
     {
@@ -1010,7 +1010,7 @@ Sipakatau, sipakalebbi, sipakainge.</textarea>
     </details>
     <details>
       <summary><h3>Bagaimana menulis e pepet, é, dan vokal di awal kata?</h3></summary>
-      <p>Ketik <b>e</b> untuk pepet dan <b>é</b> untuk e taling; tombol é ada di atas kotak, atau ketik è. Dalam bahasa Bugis banyak e dibaca é, misalnya <i>Boné</i> <span class="aks" lang="bug-Bugi">ᨅᨚᨊᨙ</span>, jadi perhatikan ejaannya. Vokal di awal suku kata ditulis dengan huruf a ditambah tanda vokal: <i>ia</i> <span class="aks" lang="bug-Bugi">ᨕᨗᨕ</span>.</p>
+      <p>Ketik <b>e</b> untuk pepet dan <b>é</b> untuk e taling; tombol é ada di atas kotak, atau ketik .e atau è. Dalam bahasa Bugis banyak e dibaca é, misalnya <i>Boné</i> <span class="aks" lang="bug-Bugi">ᨅᨚᨊᨙ</span>, jadi perhatikan ejaannya. Vokal di awal suku kata ditulis dengan huruf a ditambah tanda vokal: <i>ia</i> <span class="aks" lang="bug-Bugi">ᨕᨗᨕ</span>.</p>
     </details>
     <details>
       <summary><h3>Apakah aksara Lontara punya angka dan tanda baca?</h3></summary>
@@ -1197,12 +1197,13 @@ Sipakatau, sipakalebbi, sipakainge.</textarea>
   tandaiRagam();
   $('m-rapat').addEventListener('click', () => setSpasi(false));
   $('ukuran').addEventListener('input', e => { setUkuran(e.target.value); simpan('ukuran-2', e.target.value); });
-  // è otomatis menjadi é, kursor tetap di tempatnya
+  // è dan .e otomatis menjadi é, kursor tetap di tempatnya
   const ganti_e = el => {
-    if (!/[èÈ]/.test(el.value)) return;
-    const a = el.selectionStart, b = el.selectionEnd;
-    el.value = el.value.replace(/è/g, 'é').replace(/È/g, 'É');
-    el.setSelectionRange(a, b);
+    const v = el.value; if (!/[èÈ]|\.[eE]/.test(v)) return;
+    const f = t => t.replace(/è/g, 'é').replace(/È/g, 'É').replace(/(^|[\s\p{L}'"(^])\.([eE])/gu, (m, a, b) => a + (b === 'E' ? 'É' : 'é'));
+    const baru = f(v); if (baru === v) return;
+    const a = f(v.slice(0, el.selectionStart)).length, b = f(v.slice(0, el.selectionEnd)).length;
+    el.value = baru; el.setSelectionRange(a, b);
   };
   window.gantiE = ganti_e;
   latin.addEventListener('input', () => { if (arah === 'maju') ganti_e(latin); tulis(); });

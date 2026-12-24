@@ -62,7 +62,7 @@ potong('    <h3>Menulis</h3>', '    <h3>Tebal, miring, ukuran, dan tautan</h3>',
     <p>Ketik dalam huruf Latin di kolom <b>Tulis</b>. Hasilnya langsung tampil dalam aksara Lontara di kertas. Klik bagian mana pun di kertas untuk menyuntingnya.</p>
     <ul>
       <li>Lontara tidak punya virama: konsonan di akhir suku kata, termasuk ng, n, glotal, dan huruf rangkap, <b>tidak ditulis</b>: <i>Makassar</i> → <span class="aks" data-aks="Makassar"></span>.</li>
-      <li><b>e</b> = pepet, <b>é</b> = tanda e: <i>Boné</i> → <span class="aks" data-aks="Boné"></span>. Pakai tombol <b>é</b> atau ketik è.</li>
+      <li><b>e</b> = pepet, <b>é</b> = tanda e: <i>Boné</i> → <span class="aks" data-aks="Boné"></span>. Pakai tombol <b>é</b> atau ketik .e atau è.</li>
       <li>Ragam <b>Bugis</b> memakai huruf sengau untuk ngk, mp, nr, nc di depan vokal: <i>Sengkang</i> → <span class="aks" data-aks="Sengkang"></span>. Ragam <b>Makassar</b> tidak memakainya, dan e dibaca é. Pilih ragamnya di atas kolom Tulis.</li>
       <li>Titik, koma, dan tanda sejenis menjadi pallawa <span class="aks" data-aks="."></span>. Ketik <b>§</b> untuk tanda akhir bagian <span class="aks" data-aks="§"></span>. Angka tetap 0–9.</li>
       <li>Bawaannya ditulis <b>berspasi</b> agar mudah dibaca. Pilih <b>Tanpa spasi</b> di atas kolom Tulis bila ingin kata disambung seperti naskah lontara.</li>
