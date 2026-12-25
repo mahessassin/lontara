@@ -116,3 +116,8 @@ assert not sisa, sisa
 os.makedirs(os.path.dirname(TUJUAN), exist_ok=True)
 open(TUJUAN, 'w', encoding='utf-8').write(s)
 print('selesai', len(s))
+
+# Fitur bersama (urungkan, pengaturan halaman, seret blok, cari, tanpa internet): berkas yang sama dengan Dokumen Kawi
+import shutil
+for nama in ('fitur.js', 'sw.js'):
+    shutil.copy(os.path.join(os.path.dirname(SUMBER), nama), os.path.join(os.path.dirname(TUJUAN), nama))
