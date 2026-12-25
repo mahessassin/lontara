@@ -146,7 +146,8 @@ rep('<p class="salam"><span class="aks" lang="jv-Java">ꦱꦸꦒꦼꦁ ꦫꦮꦸ
     f'<p class="salam"><span class="aks" lang="{LANG}">{TABE}</span> Tabé\'</p>')
 rep('<h1>Alih aksara <i>Jawa</i></h1>', '<h1>Alih aksara <i>Lontara</i></h1>')
 rep('<a href="#paribasan">Paribasan</a><a href="#huruf">Huruf</a><a href="#tanya">Tanya jawab</a><a class="ganti-basa" href="../sunda/">Aksara Sunda</a>',
-    '<a href="#pappaseng">Pappaseng</a><a href="#huruf">Huruf</a><a href="#tanya">Tanya jawab</a><a class="ganti-basa" href="../rejang/">Aksara Rejang</a>')
+    '<a href="#pappaseng">Pappaseng</a><a href="#huruf">Huruf</a><a href="#tanya">Tanya jawab</a><a href="belajar/">Belajar</a><a class="ganti-basa" href="../rejang/">Aksara Rejang</a>')
+rep('<li class="teks"><a href="dokumen/">Dokumen</a></li>', '<li class="teks"><a href="dokumen/">Dokumen</a></li><li class="teks"><a href="belajar/">Belajar</a></li>')
 rep('<p class="lead">Ketik dalam huruf Latin, aksara Jawa langsung muncul, lengkap dengan pasangan dan sandhangan. Bisa juga sebaliknya, dari aksara ke Latin.</p>',
     '<p class="lead">Ketik dalam huruf Latin, aksara Lontara langsung muncul, untuk bahasa Bugis maupun Makassar. Bisa juga sebaliknya, dari aksara ke Latin.</p>')
 seg = json.loads(subprocess.check_output(['node', '-e', 'const B=require(%s);console.log(JSON.stringify(B.analisis("Aksara Lontara").map(s=>[s.a,s.l])))' % json.dumps(MESIN)]))
@@ -298,6 +299,7 @@ HURUF_HTML = f'''<section class="ref" id="huruf"><div class="wrap">
     <h2>Huruf dan tanda Lontara</h2>
     <span class="aks" aria-hidden="true">{JUDUL}</span>
     <p class="cat">Klik huruf untuk menambahkannya ke kotak Latin.</p>
+    <p class="cat">Ingin belajar dari dasar? Ikuti <a href="belajar/">5 pelajaran aksara Lontara</a>, lengkap dengan latihan.</p>
   </div>
   <h3>Huruf <span class="aks" aria-hidden="true">{HURUF_A}</span><small>19 huruf dasar yang berbunyi a, ditambah huruf a untuk vokal di awal suku kata</small></h3>
   <div class="grid" id="g-wyanjana"></div>

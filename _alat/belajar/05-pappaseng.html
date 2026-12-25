@@ -1,0 +1,118 @@
+slug: pappaseng
+nama: Membaca pappaseng
+label: pappaseng
+nama_panjang: Membaca pappaseng Bugis dan ungkapan Makassar
+judul: Membaca Pappaseng dalam Aksara Lontara: Taro Ada Taro Gau, Siri' na Pacce, dan Lainnya
+deskripsi: Pelajaran 5 belajar aksara Lontara: membaca pappaseng (pesan leluhur) Bugis dan ungkapan Makassar seperti sipakatau, taro ada taro gau, siri' na pacce, dan abbulo sibatang, lengkap dengan arti dan latihan interaktif. Gratis.
+ajarkan: Membaca pappaseng dan ungkapan dalam aksara Lontara
+ringkas: Semua yang sudah dipelajari dipakai sekaligus untuk membaca pesan leluhur Bugis dan Makassar.
+h1: Membaca pappaseng
+lead: <b>Pappaseng</b> adalah pesan leluhur Bugis yang diwariskan turun-temurun. Pesan-pesan di bawah ini juga ada di <a href="../../#pappaseng">halaman alih aksara</a>, lengkap dengan gambar yang bisa diunduh.
+=== isi
+  <section>
+    <h2>Pesan leluhur</h2>
+    <table class="banding">
+      <thead><tr><th>Latin</th><th>Aksara</th><th>Artinya</th></tr></thead>
+      <tbody>
+        <tr><td><i>Sipakatau, sipakalebbi, sipakainge</i><br><small>Bugis</small></td><td class="aks" data-aks="Sipakatau, sipakalebbi, sipakainge"></td><td>Saling memanusiakan, saling memuliakan, saling mengingatkan.</td></tr>
+        <tr><td><i>Taro ada taro gau</i><br><small>Bugis</small></td><td class="aks" data-aks="Taro ada taro gau"></td><td>Kata sejalan dengan perbuatan.</td></tr>
+        <tr data-ragam="makassar"><td><i>Siri' na pacce</i><br><small>Makassar</small></td><td class="aks" data-aks="Siri' na pacce"></td><td>Harga diri dan rasa pedih atas penderitaan sesama.</td></tr>
+        <tr data-ragam="makassar"><td><i>Abbulo sibatang</i><br><small>Makassar</small></td><td class="aks" data-aks="Abbulo sibatang"></td><td>Bersatu seperti sebatang bambu.</td></tr>
+      </tbody>
+    </table>
+    <p>Perhatikan <i>sipakalebbi</i>: <i>-bb-</i> ditulis sekali dan <i>le</i> memakai tanda pepet. Pada <i>Siri'</i>, hentian glotal di akhir tidak ditulis, dan pada <i>pacce</i>, <i>-cc-</i> juga ditulis sekali. Koma menjadi pallawa <span class="aks">᨞</span>.</p>
+  </section>
+
+  <section id="latihan-baca">
+    <h2>Latihan</h2>
+    <div class="latihan" id="baca">
+      <div class="latihan-kepala"><h3>1 · Baca ungkapannya</h3><span class="skor" aria-live="polite"></span></div>
+      <div class="isi-latihan"></div>
+    </div>
+    <div class="latihan" id="arti">
+      <div class="latihan-kepala"><h3>2 · Apa artinya?</h3><span class="skor" aria-live="polite"></span></div>
+      <div class="isi-latihan"></div>
+    </div>
+    <div class="latihan" id="tulis">
+      <div class="latihan-kepala"><h3>3 · Pilih tulisannya</h3><span class="skor" aria-live="polite"></span></div>
+      <div class="isi-latihan"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="coba">
+      <p><b>Selesai!</b> Kamu sudah mengenal semua bagian aksara Lontara. Sekarang tulis namamu sendiri, lalu jadikan gambar.</p>
+      <a class="tombol" href="../../#alat">Buka alat alih aksara →</a>
+    </div>
+  </section>
+=== skrip
+  const { acak } = window.latihan;
+  const { alihAksara } = window.AksaraLontara;
+  const aks = (w, ragam = 'bugis') => alihAksara(w, { ragam });
+  const pilih = a => a[Math.floor(Math.random() * a.length)];
+
+  // [ungkapan, arti, ragam]
+  const FRASA = [['Sipakatau', 'saling memanusiakan', 'bugis'], ['Sipakalebbi', 'saling memuliakan', 'bugis'], ['Taro ada taro gau', 'kata sejalan dengan perbuatan', 'bugis'],
+    ["Siri' na pacce", 'harga diri dan rasa pedih atas penderitaan sesama', 'makassar'], ['Abbulo sibatang', 'bersatu seperti sebatang bambu', 'makassar'],
+    ['Makassar', 'nama kota', 'makassar'], ['Sengkang', 'kota di Wajo', 'bugis'], ['Boné', 'nama kabupaten', 'bugis']];
+  const ubah = w => {
+    const v = [...w.matchAll(/[aiuoeé]/g)], m = pilih(v);
+    if (Math.random() < .3) {
+      const k = [...w.matchAll(/[kgptdnmrlsbc]/g)], p = pilih(k);
+      return w.slice(0, p.index) + pilih(['k', 'g', 'p', 't', 'd', 'n', 'm', 'r', 'l', 's', 'b'].filter(x => x !== p[0])) + w.slice(p.index + 1);
+    }
+    return w.slice(0, m.index) + pilih(['a', 'i', 'u', 'o', 'é'].filter(x => x !== m[0])) + w.slice(m.index + 1);
+  };
+  const pengecoh = (w, r) => {
+    const set = new Map([[aks(w, r), w]]);
+    for (let i = 0; set.size < 4 && i < 120; i++) { const x = ubah(w); if (!set.has(aks(x, r))) set.set(aks(x, r), x); }
+    return [...set.values()].slice(1);
+  };
+  const panjang = w => w.includes(' ') ? ' panjang' : '';
+
+  latihan(document.getElementById('baca'), {
+    jumlah: 8,
+    buat: () => {
+      const [w, a, r] = pilih(FRASA);
+      return {
+        kunci: w,
+        soal: `<span class="aks${panjang(w)}" lang="bug-Bugi">${aks(w, r)}</span>`,
+        ket: 'Tulisan ini dibaca…',
+        pilihan: acak([w, ...pengecoh(w, r)]).map(x => ({ isi: `<i>${x}</i>`, benar: x === w })),
+        pujian: `Benar! Dibaca ${w}: ${a}.`,
+        koreksi: `Belum tepat. Dibaca ${w}: ${a}.`
+      };
+    }
+  });
+
+  const ARTI = FRASA.slice(0, 5);
+  latihan(document.getElementById('arti'), {
+    jumlah: 5,
+    buat: () => {
+      const [w, a, r] = pilih(ARTI);
+      const lain = acak(ARTI.map(x => x[1]).filter(x => x !== a)).slice(0, 3);
+      return {
+        kunci: w,
+        soal: `<span class="aks${panjang(w)}" lang="bug-Bugi">${aks(w, r)}</span>`,
+        ket: `Dibaca ${w}. Apa artinya?`,
+        pilihan: acak([a, ...lain]).map(x => ({ isi: x, benar: x === a })),
+        pujian: `Benar! ${w} berarti ${a}.`,
+        koreksi: `Belum tepat. ${w} berarti ${a}.`
+      };
+    }
+  });
+
+  latihan(document.getElementById('tulis'), {
+    jumlah: 8,
+    buat: () => {
+      const [w, , r] = pilih(FRASA);
+      return {
+        kunci: w,
+        soal: `<span class="lat">${w}</span>`,
+        ket: `Mana tulisan aksara Lontara untuk ${w}?`,
+        pilihan: acak([w, ...pengecoh(w, r)]).map(x => ({ isi: aks(x, r), aks: true, benar: x === w })),
+        pujian: `Benar! ${w} ditulis ${aks(w, r)}.`,
+        koreksi: `Belum tepat. ${w} ditulis ${aks(w, r)}.`
+      };
+    }
+  });
