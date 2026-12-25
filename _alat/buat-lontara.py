@@ -5,6 +5,8 @@ SUMBER = os.path.join(os.path.dirname(__file__), '..', '..', 'alih-aksara-jawa',
 TUJUAN = os.path.join(os.path.dirname(__file__), '..', 'index.html')
 MESIN = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'transliterasi.js'))
 s = open(SUMBER).read()
+# Buang bagian khusus Jawa (pangrangkep, tanda hiasan) yang ditandai JAWA-SAJA
+s = re.sub(r'(?m)^[ \t]*(?:<!-- JAWA-SAJA -->.*?<!-- /JAWA-SAJA -->|/\* JAWA-SAJA \*/.*?/\* /JAWA-SAJA \*/)\n|<!-- JAWA-SAJA -->.*?<!-- /JAWA-SAJA -->|/\* JAWA-SAJA \*/.*?/\* /JAWA-SAJA \*/', '', s, flags=re.S)
 
 def lontara(*teks, spasi=True, ragam='bugis'):
     js = 'const B=require(%s);console.log(JSON.stringify(%s.map(t=>B.alihAksara(t,{spasi:%s,ragam:%s}))))' % (
