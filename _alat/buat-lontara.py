@@ -434,8 +434,6 @@ sisa = re.findall('[ꦀ-꧟]+', s)
 assert not sisa, ('masih ada aksara Jawa', sisa[:10])
 import motif
 # Di layar sempit keterangan judul tabel turun ke baris sendiri
-rep('h3 small{margin-left:auto;font:400 13px var(--sans);color:var(--soft)}',
-    'h3 small{margin-left:auto;font:400 13px var(--sans);color:var(--soft)}\nh3 .aks{flex-shrink:0}\n@media (max-width:640px){h3:has(small){flex-wrap:wrap;row-gap:4px}h3 small{flex-basis:100%;margin-left:0}}')
 
 # Pilihan ragam Bugis / Makassar di samping pilihan spasi
 rep(""".lbl .seg button{min-height:32px;padding:0 12px;font-size:13px}""",
